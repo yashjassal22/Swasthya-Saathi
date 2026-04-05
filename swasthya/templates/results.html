@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Symptom Analysis Results - Swasthya Saathi</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="header-content">
+                <h1>Swasthya Saathi</h1>
+                <div class="user-info">
+                    <span id="userEmail"></span>
+                    <button onclick="logout()" class="btn btn-secondary">Logout</button>
+                </div>
+            </div>
+        </header>
+        
+        <nav class="app-nav">
+            <a href="/" class="nav-link">Dashboard</a>
+            <a href="/symptoms" class="nav-link">Symptom Checker</a>
+            <a href="/reminders" class="nav-link">Medication Reminders</a>
+            <a href="/consult" class="nav-link">Doctor Consult</a>
+        </nav>
+        
+        <main class="results-page">
+            <div class="container">
+                <!-- Analysis Results -->
+                <div class="card">
+                    <h2>Symptom Analysis Results</h2>
+                    <div id="analysisResults">
+                        <!-- Results will be populated by JavaScript -->
+                    </div>
+                </div>
+                
+                <!-- Hospital Recommendations -->
+                <div class="card">
+                    <h2>Nearby Hospitals</h2>
+                    <div id="hospitalResults">
+                        <!-- Hospital results will be populated by JavaScript -->
+                    </div>
+                </div>
+                
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button onclick="window.print()" class="btn btn-secondary">
+                        <span class="icon">🖨️</span>
+                        Print Results
+                    </button>
+                    <button onclick="saveResults()" class="btn btn-primary">
+                        <span class="icon">💾</span>
+                        Save Results
+                    </button>
+                    <a href="/consult" class="btn btn-primary">
+                        <span class="icon">👨‍⚕️</span>
+                        Consult Doctor
+                    </a>
+                    <a href="/symptoms" class="btn btn-secondary">
+                        <span class="icon">🔄</span>
+                        New Check
+                    </a>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="/static/js/auth.js"></script>
+    <script src="/static/js/results.js"></script>
+</body>
+</html>

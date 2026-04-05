@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Symptom Checker - Swasthya Saathi</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="header-content">
+                <h1>Swasthya Saathi</h1>
+                <div class="user-info">
+                    <span id="userEmail"></span>
+                    <button onclick="logout()" class="btn btn-secondary">Logout</button>
+                </div>
+            </div>
+        </header>
+        
+        <nav class="app-nav">
+            <a href="/" class="nav-link">Dashboard</a>
+            <a href="/symptoms" class="nav-link active">Symptom Checker</a>
+            <a href="/reminders" class="nav-link">Medication Reminders</a>
+            <a href="/consult" class="nav-link">Doctor Consult</a>
+        </nav>
+        
+        <main class="symptom-checker">
+            <div class="container">
+                <div class="card">
+                    <h2>Symptom Checker</h2>
+                    <p class="subtitle">Describe your symptoms and get AI-powered health analysis</p>
+                    
+                    <form id="symptomForm">
+                        <div class="form-group">
+                            <label for="symptoms">Describe your symptoms</label>
+                            <textarea 
+                                id="symptoms" 
+                                rows="6" 
+                                placeholder="Please describe your symptoms in detail. For example: I have been experiencing headache, fever, and body pain for the past 2 days..."
+                                required
+                            ></textarea>
+                        </div>
+                        
+                        <div class="voice-input-container">
+                            <button type="button" id="voiceBtn" class="btn btn-voice">
+                                <span class="icon">🎤</span>
+                                Voice Input
+                            </button>
+                            <span id="voiceStatus" class="voice-status"></span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="language">Preferred Language</label>
+                            <select id="language">
+                                <option value="en">English</option>
+                                <option value="hi">हिंदी (Hindi)</option>
+                                <option value="bn">বাংলা (Bengali)</option>
+                                <option value="ta">தமிழ் (Tamil)</option>
+                                <option value="te">తెలుగు (Telugu)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="location-container">
+                            <button type="button" id="locationBtn" class="btn btn-secondary">
+                                <span class="icon">📍</span>
+                                Share My Location
+                            </button>
+                            <span id="locationStatus" class="location-status"></span>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">
+                                <span class="icon">🔍</span>
+                                Analyze Symptoms
+                            </button>
+                            <button type="button" onclick="clearForm()" class="btn btn-secondary">
+                                Clear
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- Additional Features -->
+                <div class="features-grid">
+                    <div class="card feature-card">
+                        <h3>Ayushman Bharat Check</h3>
+                        <p>Check your eligibility for Ayushman Bharat scheme</p>
+                        <div class="form-group">
+                            <input type="text" id="ayushmanCard" placeholder="Enter Ayushman Card Number">
+                        </div>
+                        <button onclick="checkAyushman()" class="btn btn-secondary">Check Eligibility</button>
+                        <div id="ayushmanResult"></div>
+                    </div>
+                    
+                    <div class="card feature-card">
+                        <h3>Emergency Contacts</h3>
+                        <div class="emergency-contacts">
+                            <div class="contact">
+                                <span class="contact-name">Emergency</span>
+                                <span class="contact-number">108</span>
+                            </div>
+                            <div class="contact">
+                                <span class="contact-name">Ambulance</span>
+                                <span class="contact-number">102</span>
+                            </div>
+                            <div class="contact">
+                                <span class="contact-name">Helpline</span>
+                                <span class="contact-number">+91-11-23978046</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+        <div class="loading-spinner"></div>
+        <p>Analyzing your symptoms...</p>
+    </div>
+    
+    <script src="/static/js/auth.js"></script>
+    <script src="/static/js/symptoms.js"></script>
+</body>
+</html>

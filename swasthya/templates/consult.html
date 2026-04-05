@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Consultation - Swasthya Saathi</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="header-content">
+                <h1>Swasthya Saathi</h1>
+                <div class="user-info">
+                    <span id="userEmail"></span>
+                    <button onclick="logout()" class="btn btn-secondary">Logout</button>
+                </div>
+            </div>
+        </header>
+        
+        <nav class="app-nav">
+            <a href="/" class="nav-link">Dashboard</a>
+            <a href="/symptoms" class="nav-link">Symptom Checker</a>
+            <a href="/reminders" class="nav-link">Medication Reminders</a>
+            <a href="/consult" class="nav-link active">Doctor Consult</a>
+        </nav>
+        
+        <main class="consult-page">
+            <div class="container">
+                <div class="consult-container">
+                    <!-- Chat Interface -->
+                    <div class="card chat-container">
+                        <div class="chat-header">
+                            <h2>24/7 AI Health Assistant</h2>
+                            <span class="status online">Online</span>
+                        </div>
+                        
+                        <div id="chatMessages" class="chat-messages">
+                            <div class="message bot-message">
+                                <div class="message-avatar">🤖</div>
+                                <div class="message-content">
+                                    <p>Hello! I'm your AI health assistant. I'm here to help you with health-related questions, provide general medical information, and guide you to appropriate care.</p>
+                                    <p>Please note: I'm not a substitute for professional medical advice. For emergencies, please call 108 or visit the nearest hospital.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="chat-input-container">
+                            <div class="input-group">
+                                <input 
+                                    type="text" 
+                                    id="chatInput" 
+                                    placeholder="Type your health question here..."
+                                    maxlength="500"
+                                >
+                                <button id="voiceChatBtn" class="btn btn-voice">
+                                    <span class="icon">🎤</span>
+                                </button>
+                                <button id="sendBtn" class="btn btn-primary">
+                                    <span class="icon">📤</span>
+                                </button>
+                            </div>
+                            <div class="quick-actions">
+                                <button onclick="sendQuickMessage('I have a headache')" class="quick-btn">Headache</button>
+                                <button onclick="sendQuickMessage('I have fever')" class="quick-btn">Fever</button>
+                                <button onclick="sendQuickMessage('I have stomach pain')" class="quick-btn">Stomach Pain</button>
+                                <button onclick="sendQuickMessage('I need first aid advice')" class="quick-btn">First Aid</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Side Panel -->
+                    <div class="side-panel">
+                        <!-- Consultation History -->
+                        <div class="card">
+                            <h3>Recent Consultations</h3>
+                            <div id="consultationHistory">
+                                <p class="no-data">No previous consultations</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Emergency Info -->
+                        <div class="card emergency-card">
+                            <h3>Emergency Information</h3>
+                            <div class="emergency-contacts">
+                                <div class="emergency-item">
+                                    <span class="emergency-label">Emergency</span>
+                                    <span class="emergency-number">108</span>
+                                </div>
+                                <div class="emergency-item">
+                                    <span class="emergency-label">Ambulance</span>
+                                    <span class="emergency-number">102</span>
+                                </div>
+                                <div class="emergency-item">
+                                    <span class="emergency-label">COVID Helpline</span>
+                                    <span class="emergency-number">+91-11-23978046</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Common Symptoms -->
+                        <div class="card">
+                            <h3>Common Health Topics</h3>
+                            <div class="topics-list">
+                                <button onclick="sendQuickMessage('Tell me about diabetes')" class="topic-btn">Diabetes</button>
+                                <button onclick="sendQuickMessage('Tell me about hypertension')" class="topic-btn">Hypertension</button>
+                                <button onclick="sendQuickMessage('Tell me about nutrition')" class="topic-btn">Nutrition</button>
+                                <button onclick="sendQuickMessage('Tell me about exercise')" class="topic-btn">Exercise</button>
+                                <button onclick="sendQuickMessage('Tell me about mental health')" class="topic-btn">Mental Health</button>
+                                <button onclick="sendQuickMessage('Tell me about vaccination')" class="topic-btn">Vaccination</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="/static/js/auth.js"></script>
+    <script src="/static/js/consult.js"></script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medication Reminders - Swasthya Saathi</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="header-content">
+                <h1>Swasthya Saathi</h1>
+                <div class="user-info">
+                    <span id="userEmail"></span>
+                    <button onclick="logout()" class="btn btn-secondary">Logout</button>
+                </div>
+            </div>
+        </header>
+        
+        <nav class="app-nav">
+            <a href="/" class="nav-link">Dashboard</a>
+            <a href="/symptoms" class="nav-link">Symptom Checker</a>
+            <a href="/reminders" class="nav-link active">Medication Reminders</a>
+            <a href="/consult" class="nav-link">Doctor Consult</a>
+        </nav>
+        
+        <main class="reminders-page">
+            <div class="container">
+                <!-- Add New Reminder -->
+                <div class="card">
+                    <h2>Add Medication Reminder</h2>
+                    <form id="reminderForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="medicineName">Medicine Name</label>
+                                <input type="text" id="medicineName" required placeholder="e.g., Paracetamol">
+                            </div>
+                            <div class="form-group">
+                                <label for="dosage">Dosage</label>
+                                <input type="text" id="dosage" required placeholder="e.g., 500mg">
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="reminderTime">Reminder Time</label>
+                                <input type="time" id="reminderTime" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phoneNumber">Phone Number</label>
+                                <input type="tel" id="phoneNumber" required placeholder="+91XXXXXXXXXX">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="notes">Additional Notes</label>
+                            <textarea id="notes" rows="3" placeholder="Any special instructions..."></textarea>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">
+                                <span class="icon">➕</span>
+                                Add Reminder
+                            </button>
+                            <button type="button" onclick="testSMS()" class="btn btn-secondary">
+                                <span class="icon">📱</span>
+                                Test SMS
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- Active Reminders -->
+                <div class="card">
+                    <h2>Active Reminders</h2>
+                    <div id="remindersList">
+                        <p class="no-data">No reminders set yet</p>
+                    </div>
+                </div>
+                
+                <!-- Reminder History -->
+                <div class="card">
+                    <h2>Reminder History</h2>
+                    <div id="reminderHistory">
+                        <p class="no-data">No reminder history</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <div id="smsModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <h3>Send SMS Reminder</h3>
+            <p>Send a medication reminder now?</p>
+            <div class="modal-actions">
+                <button onclick="sendSMSNow()" class="btn btn-primary">Send Now</button>
+                <button onclick="closeSMSModal()" class="btn btn-secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="/static/js/auth.js"></script>
+    <script src="/static/js/reminders.js"></script>
+</body>
+</html>

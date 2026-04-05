@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swasthya Saathi - Demo Mode</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f7fa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-secondary {
+            background: #f8f9fa;
+            color: #495057;
+            border: 1px solid #dee2e6;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .auth-card {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #495057;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s ease;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .tabs {
+            display: flex;
+            margin-bottom: 32px;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            background: none;
+            font-weight: 600;
+            color: #6c757d;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .dashboard {
+            min-height: 100vh;
+        }
+
+        .header {
+            background: white;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav {
+            background: #f8f9fa;
+            padding: 0 24px;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .nav-link {
+            display: inline-block;
+            padding: 16px 20px;
+            color: #6c757d;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: #667eea;
+        }
+
+        .dashboard-content {
+            padding: 24px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .alert {
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .alert-info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .severity-high { color: #dc3545; font-weight: bold; }
+        .severity-medium { color: #ffc107; font-weight: bold; }
+        .severity-low { color: #28a745; font-weight: bold; }
+
+        .message {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .message-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            background: #f8f9fa;
+        }
+
+        .message-content {
+            max-width: 70%;
+            padding: 12px 16px;
+            border-radius: 12px;
+            background: #f8f9fa;
+        }
+
+        .user-message {
+            flex-direction: row-reverse;
+        }
+
+        .user-message .message-content {
+            background: #667eea;
+            color: white;
+        }
+
+        .chat-messages {
+            height: 400px;
+            overflow-y: auto;
+            padding: 16px 0;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .input-group input {
+            flex: 1;
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Section -->
+    <div id="loginSection" class="auth-container">
+        <div class="auth-card">
+            <h1>Swasthya Saathi</h1>
+            <p class="subtitle">Your AI-Powered Health Companion (Demo Mode)</p>
+            
+            <div class="alert alert-info">
+                <strong>Demo Mode:</strong> This is a frontend-only demo. Backend features are simulated.
+            </div>
+            
+            <div class="tabs">
+                <button class="tab-btn active" onclick="showTab('login')">Login</button>
+                <button class="tab-btn" onclick="showTab('signup')">Sign Up</button>
+            </div>
+            
+            <!-- Login Form -->
+            <form id="loginForm" class="auth-form">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Login</button>
+            </form>
+            
+            <!-- Signup Form -->
+            <form id="signupForm" class="auth-form hidden">
+                <div class="form-group">
+                    <label for="signupName">Full Name</label>
+                    <input type="text" id="signupName" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupEmail">Email</label>
+                    <input type="email" id="signupEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupPassword">Password</label>
+                    <input type="password" id="signupPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Sign Up</button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Dashboard Section -->
+    <div id="dashboardSection" class="dashboard hidden">
+        <header class="header">
+            <h1>Swasthya Saathi</h1>
+            <div>
+                <span id="userEmail"></span>
+                <button onclick="logout()" class="btn btn-secondary">Logout</button>
+            </div>
+        </header>
+        
+        <nav class="nav">
+            <a href="#" class="nav-link active" onclick="showPage('dashboard')">Dashboard</a>
+            <a href="#" class="nav-link" onclick="showPage('symptoms')">Symptom Checker</a>
+            <a href="#" class="nav-link" onclick="showPage('reminders')">Reminders</a>
+            <a href="#" class="nav-link" onclick="showPage('consult')">Doctor Consult</a>
+        </nav>
+        
+        <div class="dashboard-content">
+            <!-- Dashboard Page -->
+            <div id="dashboardPage" class="page">
+                <div class="grid">
+                    <div class="card">
+                        <h2>Quick Actions</h2>
+                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px;">
+                            <button onclick="showPage('symptoms')" class="btn btn-primary">🩺 Check Symptoms</button>
+                            <button onclick="showPage('reminders')" class="btn btn-primary">💊 Add Reminder</button>
+                            <button onclick="showPage('consult')" class="btn btn-primary">👨‍⚕️ Talk to Doctor</button>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <h2>Recent Symptom Checks</h2>
+                        <div id="symptomHistory">
+                            <p style="color: #6c757d; font-style: italic;">No symptom checks yet</p>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <h2>Health Stats</h2>
+                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px;">
+                            <div style="text-align: center; padding: 16px; background: #f8f9fa; border-radius: 8px;">
+                                <div style="font-size: 24px; font-weight: bold; color: #667eea;" id="totalChecks">0</div>
+                                <div style="font-size: 12px; color: #6c757d;">Total Checks</div>
+                            </div>
+                            <div style="text-align: center; padding: 16px; background: #f8f9fa; border-radius: 8px;">
+                                <div style="font-size: 24px; font-weight: bold; color: #667eea;" id="activeReminders">0</div>
+                                <div style="font-size: 12px; color: #6c757d;">Active Reminders</div>
+                            </div>
+                            <div style="text-align: center; padding: 16px; background: #f8f9fa; border-radius: 8px;">
+                                <div style="font-size: 24px; font-weight: bold; color: #667eea;" id="consultations">0</div>
+                                <div style="font-size: 12px; color: #6c757d;">Consultations</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Symptoms Page -->
+            <div id="symptomsPage" class="page hidden">
+                <div class="card">
+                    <h2>Symptom Checker</h2>
+                    <p style="color: #6c757d;">Describe your symptoms and get AI-powered health analysis</p>
+                    
+                    <form id="symptomForm">
+                        <div class="form-group">
+                            <label for="symptoms">Describe your symptoms</label>
+                            <textarea id="symptoms" rows="6" placeholder="Please describe your symptoms in detail..." required></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="language">Preferred Language</label>
+                            <select id="language">
+                                <option value="en">English</option>
+                                <option value="hi">हिंदी (Hindi)</option>
+                                <option value="bn">বাংলা (Bengali)</option>
+                            </select>
+                        </div>
+                        
+                        <div style="display: flex; gap: 12px;">
+                            <button type="submit" class="btn btn-primary">🔍 Analyze Symptoms</button>
+                            <button type="button" class="btn btn-secondary" onclick="clearSymptoms()">Clear</button>
+                        </div>
+                    </form>
+                </div>
+                
+                <div id="symptomResults" class="card hidden">
+                    <h2>Analysis Results</h2>
+                    <div id="resultsContent"></div>
+                </div>
+            </div>
+            
+            <!-- Reminders Page -->
+            <div id="remindersPage" class="page hidden">
+                <div class="card">
+                    <h2>Add Medication Reminder</h2>
+                    <form id="reminderForm">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                            <div class="form-group">
+                                <label for="medicineName">Medicine Name</label>
+                                <input type="text" id="medicineName" required placeholder="e.g., Paracetamol">
+                            </div>
+                            <div class="form-group">
+                                <label for="dosage">Dosage</label>
+                                <input type="text" id="dosage" required placeholder="e.g., 500mg">
+                            </div>
+                        </div>
+                        
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                            <div class="form-group">
+                                <label for="reminderTime">Reminder Time</label>
+                                <input type="time" id="reminderTime" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phoneNumber">Phone Number</label>
+                                <input type="tel" id="phoneNumber" required placeholder="+91XXXXXXXXXX">
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">➕ Add Reminder</button>
+                    </form>
+                </div>
+                
+                <div class="card">
+                    <h2>Active Reminders</h2>
+                    <div id="remindersList">
+                        <p style="color: #6c757d; font-style: italic;">No reminders set yet</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Consult Page -->
+            <div id="consultPage" class="page hidden">
+                <div class="card">
+                    <h2>24/7 AI Health Assistant</h2>
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message">
+                            <div class="message-avatar">🤖</div>
+                            <div class="message-content">
+                                <p>Hello! I'm your AI health assistant. How can I help you today?</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <input type="text" id="chatInput" placeholder="Type your health question here...">
+                        <button onclick="sendMessage()" class="btn btn-primary">📤 Send</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Authentication System
+        let currentUser = null;
+
+        function showTab(tabName) {
+            const loginForm = document.getElementById('loginForm');
+            const signupForm = document.getElementById('signupForm');
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            
+            tabBtns.forEach(btn => btn.classList.remove('active'));
+            
+            if (tabName === 'login') {
+                loginForm.classList.remove('hidden');
+                signupForm.classList.add('hidden');
+                tabBtns[0].classList.add('active');
+            } else {
+                loginForm.classList.add('hidden');
+                signupForm.classList.remove('hidden');
+                tabBtns[1].classList.add('active');
+            }
+        }
+
+        function login(email) {
+            currentUser = email;
+            localStorage.setItem('userEmail', email);
+            localStorage.setItem('userLoggedIn', 'true');
+            showDashboard();
+        }
+
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('userEmail');
+            localStorage.removeItem('userLoggedIn');
+            showLogin();
+        }
+
+        function showDashboard() {
+            document.getElementById('loginSection').classList.add('hidden');
+            document.getElementById('dashboardSection').classList.remove('hidden');
+            document.getElementById('userEmail').textContent = currentUser || localStorage.getItem('userEmail');
+            updateStats();
+        }
+
+        function showLogin() {
+            document.getElementById('loginSection').classList.remove('hidden');
+            document.getElementById('dashboardSection').classList.add('hidden');
+        }
+
+        function showPage(pageName) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => page.classList.add('hidden'));
+            
+            // Show selected page
+            document.getElementById(pageName + 'Page').classList.remove('hidden');
+            
+            // Update nav links
+            document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        // Form submissions
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            login(email);
+        });
+
+        document.getElementById('signupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('signupEmail').value;
+            login(email);
+        });
+
+        // Symptom Checker
+        document.getElementById('symptomForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const symptoms = document.getElementById('symptoms').value;
+            analyzeSymptoms(symptoms);
+        });
+
+        function analyzeSymptoms(symptoms) {
+            // Simulated AI analysis
+            const analysis = {
+                severity: 'Medium',
+                conditions: ['Common cold', 'Flu', 'Allergies'],
+                reasoning: 'Based on the symptoms provided, these are common conditions. Please consult a healthcare professional for accurate diagnosis.',
+                nextSteps: ['Rest and stay hydrated', 'Monitor symptoms for 24-48 hours', 'Consult doctor if symptoms worsen']
+            };
+
+            // Save to history
+            const history = JSON.parse(localStorage.getItem('symptomHistory') || '[]');
+            history.push({
+                symptoms: symptoms,
+                severity: analysis.severity,
+                timestamp: new Date().toISOString()
+            });
+            localStorage.setItem('symptomHistory', JSON.stringify(history));
+
+            // Display results
+            const resultsDiv = document.getElementById('symptomResults');
+            const resultsContent = document.getElementById('resultsContent');
+            
+            resultsContent.innerHTML = `
+                <div class="severity-${analysis.severity.toLowerCase()}">Severity: ${analysis.severity}</div>
+                <h3>Possible Conditions</h3>
+                <ul>${analysis.conditions.map(c => `<li>${c}</li>`).join('')}</ul>
+                <h3>AI Analysis</h3>
+                <p>${analysis.reasoning}</p>
+                <h3>Recommended Next Steps</h3>
+                <ol>${analysis.next_steps.map(s => `<li>${s}</li>`).join('')}</ol>
+                <div class="alert alert-info">
+                    <strong>Disclaimer:</strong> This is a demo analysis. Please consult a healthcare professional for actual medical advice.
+                </div>
+            `;
+            
+            resultsDiv.classList.remove('hidden');
+            updateStats();
+            updateSymptomHistory();
+        }
+
+        function clearSymptoms() {
+            document.getElementById('symptomForm').reset();
+            document.getElementById('symptomResults').classList.add('hidden');
+        }
+
+        // Reminders
+        document.getElementById('reminderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const reminder = {
+                id: Date.now().toString(),
+                medicineName: document.getElementById('medicineName').value,
+                dosage: document.getElementById('dosage').value,
+                time: document.getElementById('reminderTime').value,
+                phoneNumber: document.getElementById('phoneNumber').value,
+                active: true,
+                createdAt: new Date().toISOString()
+            };
+
+            const reminders = JSON.parse(localStorage.getItem('reminders') || '[]');
+            reminders.push(reminder);
+            localStorage.setItem('reminders', JSON.stringify(reminders));
+
+            document.getElementById('reminderForm').reset();
+            displayReminders();
+            updateStats();
+            
+            alert('Reminder added successfully! (Demo mode - SMS not actually sent)');
+        });
+
+        function displayReminders() {
+            const reminders = JSON.parse(localStorage.getItem('reminders') || '[]');
+            const remindersList = document.getElementById('remindersList');
+            
+            if (reminders.length === 0) {
+                remindersList.innerHTML = '<p style="color: #6c757d; font-style: italic;">No reminders set yet</p>';
+                return;
+            }
+
+            remindersList.innerHTML = reminders.map(reminder => `
+                <div style="background: #f8f9fa; border-radius: 8px; padding: 16px; margin-bottom: 12px;">
+                    <div><strong>${reminder.medicineName} - ${reminder.dosage}</strong></div>
+                    <div>⏰ ${reminder.time}</div>
+                    <div>📱 ${reminder.phoneNumber}</div>
+                    <button onclick="deleteReminder('${reminder.id}')" class="btn btn-secondary" style="margin-top: 8px;">Delete</button>
+                </div>
+            `).join('');
+        }
+
+        function deleteReminder(id) {
+            const reminders = JSON.parse(localStorage.getItem('reminders') || '[]');
+            const filtered = reminders.filter(r => r.id !== id);
+            localStorage.setItem('reminders', JSON.stringify(filtered));
+            displayReminders();
+            updateStats();
+        }
+
+        // Doctor Consult
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            
+            if (!message) return;
+            
+            const chatMessages = document.getElementById('chatMessages');
+            
+            // Add user message
+            chatMessages.innerHTML += `
+                <div class="message user-message">
+                    <div class="message-avatar">👤</div>
+                    <div class="message-content">
+                        <p>${message}</p>
+                    </div>
+                </div>
+            `;
+            
+            input.value = '';
+            
+            // Simulated AI response
+            setTimeout(() => {
+                const responses = [
+                    "Thank you for your question. Based on the information you've provided, I recommend consulting with a healthcare professional for personalized medical advice.",
+                    "That's a good question about your health. While I can provide general information, it's best to consult with a doctor for your specific situation.",
+                    "I understand your concern. For accurate diagnosis and treatment, please schedule an appointment with a healthcare provider."
+                ];
+                
+                const response = responses[Math.floor(Math.random() * responses.length)];
+                
+                chatMessages.innerHTML += `
+                    <div class="message">
+                        <div class="message-avatar">🤖</div>
+                        <div class="message-content">
+                            <p>${response}</p>
+                        </div>
+                    </div>
+                `;
+                
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }, 1000);
+            
+            // Save to consultation history
+            const history = JSON.parse(localStorage.getItem('consultationHistory') || '[]');
+            history.push({
+                userMessage: message,
+                timestamp: new Date().toISOString()
+            });
+            localStorage.setItem('consultationHistory', JSON.stringify(history));
+            
+            updateStats();
+        }
+
+        // Update stats
+        function updateStats() {
+            const history = JSON.parse(localStorage.getItem('symptomHistory') || '[]');
+            const reminders = JSON.parse(localStorage.getItem('reminders') || '[]');
+            const consultations = JSON.parse(localStorage.getItem('consultationHistory') || '[]');
+            
+            document.getElementById('totalChecks').textContent = history.length;
+            document.getElementById('activeReminders').textContent = reminders.length;
+            document.getElementById('consultations').textContent = consultations.length;
+        }
+
+        function updateSymptomHistory() {
+            const history = JSON.parse(localStorage.getItem('symptomHistory') || '[]');
+            const historyDiv = document.getElementById('symptomHistory');
+            
+            if (history.length === 0) {
+                historyDiv.innerHTML = '<p style="color: #6c757d; font-style: italic;">No symptom checks yet</p>';
+                return;
+            }
+
+            const recent = history.slice(-3).reverse();
+            historyDiv.innerHTML = recent.map(item => `
+                <div style="background: #f8f9fa; border-radius: 8px; padding: 12px; margin-bottom: 8px;">
+                    <div style="font-size: 12px; color: #6c757d;">${new Date(item.timestamp).toLocaleDateString()}</div>
+                    <div>${item.symptoms.substring(0, 100)}...</div>
+                    <div class="severity-${item.severity.toLowerCase()}">${item.severity}</div>
+                </div>
+            `).join('');
+        }
+
+        // Check if user is logged in
+        if (localStorage.getItem('userLoggedIn') === 'true') {
+            currentUser = localStorage.getItem('userEmail');
+            showDashboard();
+            displayReminders();
+            updateSymptomHistory();
+        }
+
+        // Allow Enter key to send chat messages
+        document.getElementById('chatInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swasthya Saathi - AI Health Companion</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Login Section -->
+        <div id="loginSection" class="auth-container">
+            <div class="auth-card">
+                <h1>Swasthya Saathi</h1>
+                <p class="subtitle">Your AI-Powered Health Companion</p>
+                
+                <div class="auth-tabs">
+                    <button class="tab-btn active" onclick="showTab('login')">Login</button>
+                    <button class="tab-btn" onclick="showTab('signup')">Sign Up</button>
+                </div>
+                
+                <!-- Login Form -->
+                <form id="loginForm" class="auth-form">
+                    <div class="form-group">
+                        <label for="loginEmail">Email</label>
+                        <input type="email" id="loginEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Login</button>
+                </form>
+                
+                <!-- Signup Form -->
+                <form id="signupForm" class="auth-form" style="display: none;">
+                    <div class="form-group">
+                        <label for="signupName">Full Name</label>
+                        <input type="text" id="signupName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupEmail">Email</label>
+                        <input type="email" id="signupEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupPassword">Password</label>
+                        <input type="password" id="signupPassword" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Sign Up</button>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Dashboard Section -->
+        <div id="dashboardSection" class="dashboard" style="display: none;">
+            <header class="dashboard-header">
+                <div class="header-content">
+                    <h1>Swasthya Saathi</h1>
+                    <div class="user-info">
+                        <span id="userEmail"></span>
+                        <button onclick="logout()" class="btn btn-secondary">Logout</button>
+                    </div>
+                </div>
+            </header>
+            
+            <nav class="dashboard-nav">
+                <a href="#dashboard" class="nav-link active">Dashboard</a>
+                <a href="/symptoms" class="nav-link">Symptom Checker</a>
+                <a href="/reminders" class="nav-link">Medication Reminders</a>
+                <a href="/consult" class="nav-link">Doctor Consult</a>
+            </nav>
+            
+            <main class="dashboard-content">
+                <div class="dashboard-grid">
+                    <!-- Quick Actions -->
+                    <div class="card">
+                        <h2>Quick Actions</h2>
+                        <div class="quick-actions">
+                            <a href="/symptoms" class="action-btn">
+                                <span class="icon">🩺</span>
+                                Check Symptoms
+                            </a>
+                            <a href="/reminders" class="action-btn">
+                                <span class="icon">💊</span>
+                                Add Reminder
+                            </a>
+                            <a href="/consult" class="action-btn">
+                                <span class="icon">👨‍⚕️</span>
+                                Talk to Doctor
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Recent Symptom Checks -->
+                    <div class="card">
+                        <h2>Recent Symptom Checks</h2>
+                        <div id="symptomHistory">
+                            <p class="no-data">No symptom checks yet</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Upcoming Reminders -->
+                    <div class="card">
+                        <h2>Medication Reminders</h2>
+                        <div id="reminderList">
+                            <p class="no-data">No reminders set</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Health Stats -->
+                    <div class="card">
+                        <h2>Health Overview</h2>
+                        <div class="stats-grid">
+                            <div class="stat">
+                                <span class="stat-number" id="totalChecks">0</span>
+                                <span class="stat-label">Total Checks</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number" id="activeReminders">0</span>
+                                <span class="stat-label">Active Reminders</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number" id="consultations">0</span>
+                                <span class="stat-label">Consultations</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    
+    <script src="/static/js/auth.js"></script>
+    <script src="/static/js/dashboard.js"></script>
+</body>
+</html>
